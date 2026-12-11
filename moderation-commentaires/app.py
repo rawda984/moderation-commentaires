@@ -28,11 +28,11 @@ def badge(classe, confiance=None):
 
 
 st.markdown("""<style>
-.block-container{padding-top:2rem;max-width:1100px}
-.hero{border-bottom:1px solid #D5DDE2;padding:0 0 1.1rem 0;margin-bottom:1.3rem}
+.block-container{padding-top:3.5rem;max-width:1100px}
+.hero{padding:0;margin-bottom:1.2rem}
 .hero .kicker{margin:0 0 .35rem 0;font-size:.78rem;letter-spacing:.14em;font-weight:600;color:#0F766E}
-.hero h1{color:#0F172A;font-size:2rem;font-weight:650;margin:0 0 .25rem 0;padding:0}
-.hero .sub{margin:0;color:#475569}
+.hero h1{font-size:2rem;font-weight:650;margin:0 0 .25rem 0;padding:0}
+.hero .sub{margin:0;opacity:.75}
 button[role="tab"]{font-weight:500}
 div[data-testid="stMetric"]{background:#F1F5F9;border-radius:10px;padding:.8rem 1rem}
 </style>""", unsafe_allow_html=True)

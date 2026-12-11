@@ -13,14 +13,43 @@ from src.anonymisation import anonymiser
 from src.features import CLASSES, NOMS, charger_nlp, nettoyer
 from src.regles import signaux
 
-st.set_page_config(page_title="Filtre de commentaires", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Filtre de commentaires", layout="wide")
 BASE = "moderation.db"
-ICONES = {"normal": "🟢", "publicite_spam": "🟠", "insulte": "🔴"}
+COULEURS = {"normal": "#15803D", "publicite_spam": "#B45309", "insulte": "#B91C1C"}
+EXEMPLES = ["Merci pour cet article, très clair", "Gagnez 500€ par jour, cliquez ici www.argent.xyz",
+            "Tu es vraiment un abruti", "G@gnez de l'arg3nt vite, lien en bio", "Votre service est catastrophique, trois semaines sans réponse"]
+
+
+def badge(classe, confiance=None):
+    """Pastille colorée (HTML statique : aucun texte d'utilisateur n'y entre)."""
+    txt = NOMS[classe] + (f" · {confiance:.0%}" if confiance is not None else "")
+    return (f'<span style="background:{COULEURS[classe]}1A;color:{COULEURS[classe]};border:1px solid {COULEURS[classe]}55;'
+            f'padding:2px 10px;border-radius:999px;font-size:0.85rem;font-weight:600">{txt}</span>')
+
+
+st.markdown("""<style>
+.block-container{padding-top:2rem;max-width:1100px}
+.hero{border-bottom:1px solid #D5DDE2;padding:0 0 1.1rem 0;margin-bottom:1.3rem}
+.hero .kicker{margin:0 0 .35rem 0;font-size:.78rem;letter-spacing:.14em;font-weight:600;color:#0F766E}
+.hero h1{color:#0F172A;font-size:2rem;font-weight:650;margin:0 0 .25rem 0;padding:0}
+.hero .sub{margin:0;color:#475569}
+button[role="tab"]{font-weight:500}
+div[data-testid="stMetric"]{background:#F1F5F9;border-radius:10px;padding:.8rem 1rem}
+</style>""", unsafe_allow_html=True)
+
+
+def _lire_infos():
+    """Lit infos.json en UTF-8, ou en cp1252 si le fichier a été écrit par Windows."""
+    brut = open("models/infos.json", "rb").read()
+    try:
+        return brut.decode("utf-8")
+    except UnicodeDecodeError:
+        return brut.decode("cp1252")
 
 
 @st.cache_resource
 def charger():
-    return joblib.load("models/modele.joblib"), charger_nlp(), json.load(open("models/infos.json", encoding="utf-8"))
+    return joblib.load("models/modele.joblib"), charger_nlp(), json.loads(open("models/infos.json", "rb").read().decode("utf-8", errors="ignore") if False else _lire_infos())
 
 
 modele, nlp, infos = charger()
@@ -72,7 +101,9 @@ def secret(nom):
         return ""
 
 
-st.title("🛡️ Filtrage de commentaires avec validation humaine")
+st.markdown('<div class="hero"><p class="kicker">MODÉRATION DE COMMENTAIRES</p><h1>Filtrage de commentaires</h1>'
+            '<p class="sub">Détection de spam et d\'insultes en français, avec validation humaine avant toute décision.</p></div>',
+            unsafe_allow_html=True)
 with st.sidebar:
     seuil = st.slider("Seuil de publication automatique", 0.5, 0.95, float(infos["seuil"]), 0.05,
                       help="Un commentaire est publié seul s'il est « normal » avec au moins cette probabilité.")
@@ -80,7 +111,7 @@ with st.sidebar:
     st.caption("Les données personnelles (liens, e-mails, téléphones, pseudos, noms détectés) sont masquées avant enregistrement.")
 
 fil, moderation, test, imports, stats = st.tabs(
-    ["💬 Publication", "🧑‍⚖️ Modération", "🔍 Tester", "📥 Importer", "📊 Tableau de bord"])
+    ["Publication", "Modération", "Tester", "Importer", "Tableau de bord"])
 
 with fil:
     st.subheader("Article : « Apprendre à programmer en 2026 »")
@@ -112,7 +143,8 @@ with moderation:
         for c in attente[:25]:
             with st.container(border=True):
                 st.text(c["texte"])
-                st.caption(f"{ICONES[c['predit']]} Proposition : {NOMS[c['predit']]} ({c['confiance']:.0%}) · origine : {c['origine']}")
+                st.markdown("Proposition du modèle : " + badge(c["predit"], c["confiance"]) + f" &nbsp; origine : {c['origine']}",
+                            unsafe_allow_html=True)
                 col1, col2, col3 = st.columns([2, 1, 1])
                 choix = col1.selectbox("Classe correcte", CLASSES, index=CLASSES.index(c["predit"]),
                                        format_func=NOMS.get, key=f"cl{c['id']}")
@@ -129,11 +161,16 @@ with moderation:
                                annotes.to_csv(index=False).encode("utf-8"), "corrections.csv", "text/csv")
 
 with test:
-    t = st.text_area("Texte à analyser (non enregistré)", "Gagnez 500€ par jour, cliquez ici www.exemple.xyz")
+    st.caption("Exemples rapides :")
+    cols = st.columns(len(EXEMPLES))
+    for i, ex in enumerate(EXEMPLES):
+        if cols[i].button(ex[:28] + ("…" if len(ex) > 28 else ""), key=f"ex{i}", width="stretch"):
+            st.session_state["texte_test"] = ex
+    t = st.text_area("Texte à analyser (non enregistré)", key="texte_test", value="Gagnez 500€ par jour, cliquez ici www.exemple.xyz")
     if t.strip():
         (anon, probas), = classer([t])
         classe = max(probas, key=probas.get)
-        st.markdown(f"### {ICONES[classe]} {NOMS[classe]} — {probas[classe]:.0%}")
+        st.markdown("### Résultat : " + badge(classe, probas[classe]), unsafe_allow_html=True)
         for c in CLASSES:
             st.progress(float(probas[c]), text=f"{NOMS[c]} : {probas[c]:.0%}")
         if signaux(anon):

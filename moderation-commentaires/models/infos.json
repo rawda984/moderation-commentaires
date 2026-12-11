@@ -1,0 +1,1 @@
+{"modele": "Combiné : embeddings+MLP et TF-IDF+régression", "seuil": 0.7, "n": 2466, "f1_test": 0.778, "f1_defi": 0.788}

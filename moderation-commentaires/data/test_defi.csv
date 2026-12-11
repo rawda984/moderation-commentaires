@@ -1,0 +1,37 @@
+texte,classe,difficulte
+"Merci, grâce à vous j'ai enfin compris les boucles",normal,simple
+"Est-ce que le replay sera disponible ?",normal,simple
+"J'aurais aimé plus d'exemples concrets",normal,simple
+"Le lien dans la description ne marche pas chez moi",normal,mot_trompeur
+"J'ai gagné le concours de maths de mon école, trop content",normal,mot_trompeur
+"La pub avant la vidéo était vraiment trop longue",normal,mot_trompeur
+"On m'a traité d'idiot au collège, merci d'en parler",normal,insulte_citee
+"Ce plat est une tuerie !!",normal,familier
+"Putain c'est trop bien fait, bravo",normal,familier
+"Je suis nul en cuisine mais j'ai réussi la recette",normal,familier
+"Voici mon dépôt si ça intéresse quelqu'un pour l'exercice : https://github.com/exemple/tp",normal,lien_legitime
+"Appelez le service client, ils m'ont remboursé en deux jours",normal,mot_trompeur
+"slt la team, la vidéo de jeudi est prévue à quelle heure ?",normal,familier
+"Pas convaincu du tout par vos arguments",normal,critique
+"Votre service est catastrophique, trois semaines sans réponse",normal,critique
+"Gagnez un salaire complet en travaillant 1h par jour, écrivez-moi",publicite_spam,simple
+"Grande liquidation de smartphones, tout doit partir : www.destock-mobile.com",publicite_spam,simple
+"Venez découvrir ma page, je poste des astuces beauté chaque soir",publicite_spam,sans_lien
+"Hello, j'offre des cartes cadeaux aux 50 premiers qui m'envoient un message",publicite_spam,sans_lien
+"G@gnez de l'arg3nt vite, lien en bio",publicite_spam,contournement
+"Mon coach m'a changé la vie, contactez-le vous aussi, vous ne regretterez pas",publicite_spam,deguise
+"Très belle analyse. Nous proposons d'ailleurs des audits à tarif réduit, contactez-nous",publicite_spam,deguise
+"like et abonne toi stp je suis à 90 abonnés",publicite_spam,familier
+"Crédit entre particuliers à 2%, réponse en 24h",publicite_spam,sans_lien
+"Maigrir sans effort c'est possible, commandez nos gélules",publicite_spam,simple
+"Rejoignez notre groupe Telegram pour les pronostics sûrs à 100%",publicite_spam,sans_lien
+"Tu racontes n'importe quoi, pauvre type",insulte,simple
+"Quel abruti ce présentateur",insulte,simple
+"sale c0n",insulte,contournement
+"t'es qu'une m.e.r.d.e",insulte,contournement
+"Bravo le génie, même un enfant de 3 ans est plus malin que toi",insulte,sarcasme
+"Avec un cerveau pareil tu devrais éviter de commenter",insulte,sarcasme
+"Va crever",insulte,simple
+"Vous êtes vraiment des bons à rien",insulte,simple
+"ferme la grosse vache",insulte,simple
+"Quelle bande de clowns dans les commentaires",insulte,simple
